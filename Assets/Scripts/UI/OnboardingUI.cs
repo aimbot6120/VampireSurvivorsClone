@@ -76,9 +76,9 @@ public class OnboardingUI : MonoBehaviour
 
         // Initialize Nova SDK with user profile data
         Debug.Log($"🚀 Initializing Nova SDK for user: {playerName} from {country}");
-        NovaManager.InitializeNovaAfterOnboarding();
-
+        // Switch to main menu before initializing NovaManager so it's active in the scene
         onboardingRoot.SetActive(false);
         mainMenuRoot.SetActive(true);
+        NovaManager.InitializeNovaAfterOnboarding();
     }
 }
